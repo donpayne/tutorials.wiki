@@ -276,3 +276,46 @@ module.exports = function (model)
 	};
 }
 ```
+
+## Optional Query Parameters on Get
+When handling a general Get request on all items in a Resource, you may want to allow the end user to filter the requested items.  This can easily be done with Mongoose since the filter argument is in JSON format.
+```javascript
+get : function (req, res)
+{
+	var query = {};
+
+	if(req.query.someProperty)
+	{
+		query.someProperty = req.query.someProperty;
+	}
+	model.find(query, function(err, docs)
+	{
+		if (err) return res.status(500).send(err);
+		res.json(docs);
+	});
+}
+```
+
+## Optional Validation on Post
+When handling a Post request you may want to sanitize the data prior to submitting it to the database or model.  This can be done by evaluating the body of the request .
+```javascript
+post : function (req, res)
+{
+	// Validate that a property Exists
+	if(!req.body.someProperty)
+	{
+		res.status(400).send('someProperty is required');
+	}
+	else
+	{
+		var doc = new model(req.body);
+
+		doc.save(function (err)
+		{
+			if (err) return res.status(500).send(err);
+			res.status(201);
+			res.json(doc);
+		});
+	}
+}
+```
