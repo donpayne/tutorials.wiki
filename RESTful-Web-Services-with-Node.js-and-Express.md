@@ -370,7 +370,22 @@ describe('Resource Controller Tests:', function()
 			res.status.calledWith(400).should.equal(true, 'Bad Status ' + res.status.args[0][0]);
 			res.send.calledWith('someProperty is required').should.equal(true);
 		});
+
+		// Run another Test
+		it('should do something', function()
+		{
+			// Another Condition
+		});
+	});
+
+	// Run another Suite of Tests
+	describe('Get', function()
+	{
+		// Run another Test
+		it('should do something', function()
+		{
+			// Another Condition
+		});
 	});
 });
 ```
-
