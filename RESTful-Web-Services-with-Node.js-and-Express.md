@@ -79,9 +79,13 @@ gulp.task('default', function(){
 });
 ```
 
-## Getting Data
-
+# Getting Data
 ## Introduction
+Build a RESTful API with Node and Express
+- Implement the HTTP Get verb
+- Get a list of items or just one
+- Wire up to MongoDB
+- Search for items
 
 ## Implementing HTTP Get
 
