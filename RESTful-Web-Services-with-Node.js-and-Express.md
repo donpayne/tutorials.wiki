@@ -294,7 +294,7 @@ post : function (req, res)
 # What is Gulp?
 
 ## Gulp vs Grunt
-Excerpt from [www.sitepoint.com](http://www.sitepoint.com/introduction-gulp-js)
+*Excerpt from [www.sitepoint.com](http://www.sitepoint.com/introduction-gulp-js)*
 
 You’ve probably heard about Grunt. Grunt is a Node.js-based task runner.
 
