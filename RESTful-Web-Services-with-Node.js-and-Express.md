@@ -25,48 +25,17 @@ The interface should manage requested actions against one or more Resources.  A 
 ## Setting up Our Environment
 Install [Node.js](https://nodejs.org).  NPM (node package manager) will be installed along with Node.js.  
 
-Create a new project on your projects folder by using NPM to create a package.json file:
+In your project folder create a package.json file using NPM.
 ```
 npm init
 ```
-```
-{
-  "name": "BookApi",
-  "version": "0.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "MIT"
-}
-```
 
-Then install Express via NPM:
+Install Express locally.
 ```
 npm install express --save
 ```
 
-The '--save' will add Express to your package.json file as a dependency.
-```
-{
-  "name": "BookApi",
-  "version": "0.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "express": "^4.11.2"
-  }
-}
-```
-
-Create server.js to start up Node:
+In your project folder create a server.js file to run your application.
 ```
 var express = require('express');
 
@@ -82,6 +51,11 @@ app.listen(8000, function(){
 ```
 
 ## Getting Gulp Set Up
+Install Gulp both locally and globally.  The global install will allow you to run Gulp from the command line.
+```
+npm install gulp --save
+npm install gulp -g
+```
 
 ## Getting Data
 
