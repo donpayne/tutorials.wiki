@@ -1,6 +1,6 @@
 Inspired by Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
-## What Is REST?
+# What Is REST?
 **Re**presentational **S**tate **T**ransfer
 
 Everything the server needs to process an incoming request should be stored in the request.  The server should not have to store information about the client in order to fulfill the request.
@@ -12,35 +12,6 @@ The interface should manage requested actions against one or more Resources.  A 
 - PUT
 - PATCH
 - DELETE
-
-## Getting Gulp Set Up
-Install Express and Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  Install the Gulp-Nodemon module.  Nodemon is a utility that restarts your server anytime a file is updated.
-```
-npm install express --save
-npm install gulp --save
-npm install gulp -g
-npm install gulp-nodemon --save
-```
-
-In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.
-```javascript
-var gulp = require('gulp'),
-    nodemon = require('gulp-nodemon');
-
-gulp.task('default', function(){
-    nodemon({
-        script: 'app.js',
-        ext: 'js',
-        env: {
-            PORT:8000
-        },
-        ignore: ['./node_modules/**']
-    })
-    .on('restart', function(){
-        console.log('Restarting');
-    });
-});
-```
 
 ## Install Body Parser
 ```
@@ -318,4 +289,41 @@ post : function (req, res)
 		});
 	}
 }
+```
+
+# What is Gulp?
+
+## Installing Gulp and Testing Tools
+Install Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  
+Install Gulp-Nodemon (A popular utility that restarts your server anytime a file is updated)
+Install Gulp-Mocha (A popular unit testing framework)
+Install Should (A popular assertion framework)
+Install Sinon (A popular spying and mocking framework)
+```
+npm install gulp --save
+npm install gulp -g
+npm install gulp-nodemon --save
+npm install gulp-mocha --save
+npm install should --save
+npm install sinon --save
+```
+
+In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.
+```javascript
+var gulp = require('gulp'),
+    nodemon = require('gulp-nodemon');
+
+gulp.task('default', function(){
+    nodemon({
+        script: 'app.js',
+        ext: 'js',
+        env: {
+            PORT:8000
+        },
+        ignore: ['./node_modules/**']
+    })
+    .on('restart', function(){
+        console.log('Restarting');
+    });
+});
 ```
