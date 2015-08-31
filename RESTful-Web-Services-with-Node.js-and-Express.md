@@ -277,7 +277,7 @@ module.exports = function (model)
 }
 ```
 
-## Optional Query Parameters on Get
+## Optional Filtering on Get
 When handling a general Get request on all items in a Resource, you may want to allow the end user to filter the requested items.  This can easily be done with Mongoose since the filter argument is in JSON format.
 ```javascript
 get : function (req, res)
