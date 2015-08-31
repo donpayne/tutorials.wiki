@@ -15,6 +15,12 @@ Build a RESTful API with Node and Express
 Everything the server needs to process an incoming request should be stored in the request.  The server should not have to store information about the client in order to fulfill the request.
 
 ## Uniform Interface
+The interface should manage requested actions against one or more Resources.  A Resource is a 'Noun' or 'Thing'.  In coming requests use 'Verbs' to determine what the user wants to do with the Resource: 
+- POST
+- GET
+- PUT
+- PATCH
+- DELETE
 
 ## Setting up Our Environment
 
