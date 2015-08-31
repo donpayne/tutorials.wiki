@@ -10,6 +10,9 @@ Build a RESTful API with Node and Express
 - Hypermedia for easy API navigation
 
 ## What Is REST?
+**Re**presentational **S**tate **T**ransfer
+
+
 
 ## Uniform Interface
 
