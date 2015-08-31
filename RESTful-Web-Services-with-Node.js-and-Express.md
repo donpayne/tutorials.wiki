@@ -34,7 +34,7 @@ npm init
   "name": "BookApi",
   "version": "0.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -54,7 +54,7 @@ The '--save' will add Express to your package.json file as a dependency.
   "name": "BookApi",
   "version": "0.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -64,7 +64,21 @@ The '--save' will add Express to your package.json file as a dependency.
     "express": "^4.11.2"
   }
 }
+```
 
+Create server.js to start up Node:
+```
+var express = require('express');
+
+var app = express();
+
+app.use('/', function(req,res){
+	res.send('Welcome to my API!');
+});
+
+app.listen(8000, function(){
+	console.log('Listening on port 8000');
+});
 ```
 
 ## Getting Gulp Set Up
