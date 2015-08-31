@@ -428,21 +428,20 @@ var	should   = require('should'),
 
 describe('Model Crud Tests', function()
 {
-	it('Should allow a resource to be posted and return a read and _id', function (done)
+	it('Should allow a resource to be posted and return someProperty and _id', function (done)
 	{
 		var modelPost = 
 		{
-			someProperty1 : 'some value', 
-			someProperty2 : 'some value', 
-			someProperty3 : 'some value'
+			_id          : '12345', 
+			someProperty : true
 		};
 
-		agent.post('/api/someProperty')
+		agent.post('/api/someResource')
 			.send(modelPost)
 			.expect(200)
-			.end(function(err, results)
+			.end(function (err, results)
 			{
-				results.body.read.should.not.equal(false);
+				results.body.someProperty.should.not.equal(false);
 				results.body.should.have.property('_id');
 				done();
 			});
