@@ -1,4 +1,4 @@
-attributed to Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
+Inspired by Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
 ## What Is REST?
 **Re**presentational **S**tate **T**ransfer
