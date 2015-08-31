@@ -35,7 +35,7 @@ Install Express locally.
 npm install express --save
 ```
 
-In your project folder create a server.js file to run your application.
+In your project folder create a app.js file to run your application.
 ```
 var express = require('express');
 
@@ -63,7 +63,6 @@ In the project folder create a gulpfile.js file.  This will handle starting our 
 var gulp = require('gulp'),
     nodemon = require('gulp-nodemon');
 
-
 gulp.task('default', function(){
     nodemon({
         script: 'app.js',
@@ -88,6 +87,19 @@ Build a RESTful API with Node and Express
 - Search for items
 
 ## Implementing HTTP Get
+Create an Express Router object in the app.js file.
+```
+var bookRouter = express.Router();
+
+bookRouter.route('/Books')
+    .get(function(req,res){
+
+        var responseJson = {hello: "This is my api"};
+        res.json(responseJson);
+    });
+
+app.use('/api', bookRouter);
+```
 
 ## Wiring up to MongoDB and Mongoose
 
