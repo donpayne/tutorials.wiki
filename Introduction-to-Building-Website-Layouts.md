@@ -2,8 +2,21 @@
 *by Susan Simkins, [www.pluralsight.com](http://www.pluralsight.com/courses/introduction-building-website-layouts-2184)*
 
 ## Analyzing Layouts
+Many sites have common layout elements.  
+* Primary Navigation
+* Secondary Navigation
+* Logo or Title
+* Hero or Featured Content
+* Main Content
+* Footer
 
+![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Nokia-USA-vs-Samsung-Wirify-wireframe-comparison.png)
 ## Analyzing UI Patterns
+Use and arrange common components to feature what is important in your site.
+
+![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Layout%20UI%20Patterns.png)
+
+![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Z-Layout.jpg)
 
 ## Website Plan and Analyzing Patterns
 Organize the layout using the **Mobile First** methodology.  Start small, then work up in complexity.  Start with a mockup of each page.
