@@ -21,6 +21,7 @@ Use and arrange common components to feature what is important in your site.
 
 ## Website Plan and Analyzing Patterns
 Organize the layout using the **Mobile First** methodology.  Start small, then work up in complexity.  Start with a mockup of each page.
+
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/home-wireframe.jpg)
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-location.jpg)
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-menu.jpg)
@@ -116,8 +117,23 @@ Setup your Primary Navigation using the nav element with an un-ordered list of i
 ```
 
 ## Adding Images
+Good idea to wrap images with an anchor tag to allow for clickable links.  Also, add an 'alt' attribute to the image tag for better clarity.
 
 ## Adding External Fonts
+Use a style tile to establish what styles you want to maintain on your site.
+
+![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/style-tile.jpg)
+
+Using Google Fonts
+```html
+<link href='http://fonts.googleapis.com/css?family=Alegreya+SC|Alegreya:400italic,400,700' rel='stylesheet' type='text/css' >
+```
+
+Using Adobe Typekits (Chronos Pro)
+```html
+<script src='//use.typekit.net/ouy7etw.js'></script>
+<script>try{Typekit.load();}catch(e){}</script>
+```
 
 ## CSS Resets
 
