@@ -293,6 +293,33 @@ post : function (req, res)
 
 # What is Gulp?
 
+## Gulp vs Grunt
+Excerpt from [www.sitepoint.com](http://www.sitepoint.com/introduction-gulp-js)
+
+You’ve probably heard about Grunt. Grunt is a Node.js-based task runner.
+
+Gulp is the new kid on the block: it’s a task runner which uses Node.js.
+
+Grunt and Gulp do exactly the same thing. Grunt has been around longer and you’ll find far more help, plug-ins and resources. It’s a great project — if you’re successfully using it now, there’s little reason to switch.
+
+However, nothing is ever perfect and Gulp.js has been developed to solve issues you may have encountered with Grunt:
+- Grunt plug-ins often perform multiple tasks; Gulp plug-ins are designed to do one thing only.
+- Grunt requires plug-ins for basic functionality such as file watching; Gulp has them built-in.
+- Grunt uses JSON-like data configuration files; Gulp uses leaner, simpler JavaScript code.
+
+Not everyone will agree with this last point, but I suggest you view the Gulp presentation slides and decide for yourself.
+
+The most important Gulp concept is streams. Think of your files passing through a pipe; at one or more points along that pipe, an action is taken. For example, we could insert all our JavaScript files into a scripts pipe which:
+- concatenates files into one
+- removes console and debugger statements
+- minifies the code
+- puts the resulting file in a specific location.
+
+Data is input into one method. That method outputs new data — which is used as input for the next method. It’s reminiscent of jQuery chaining which applies different actions in sequential order, e.g.
+```javascript
+$("#element").text("hello world!").addClass("myclass").fadeIn();
+```
+
 ## Installing Gulp and Testing Tools
 Install Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  
 Install Gulp-Nodemon (A popular utility that restarts your server anytime a file is updated)
