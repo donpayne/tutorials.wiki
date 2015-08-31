@@ -24,9 +24,47 @@ The interface should manage requested actions against one or more Resources.  A 
 
 ## Setting up Our Environment
 Install [Node.js](https://nodejs.org).  NPM (node package manager) will be installed along with Node.js.  
+
+Create a new project on your projects folder by using NPM to create a package.json file:
+```
+npm init
+```
+```
+{
+  "name": "BookApi",
+  "version": "0.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "MIT"
+}
+```
+
 Then install Express via NPM:
 ```
 npm install express --save
+```
+
+The '--save' will add Express to your package.json file as a dependency.
+```
+{
+  "name": "BookApi",
+  "version": "0.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.11.2"
+  }
+}
+
 ```
 
 ## Getting Gulp Set Up
