@@ -354,6 +354,14 @@ if (process.env.ENV == 'Test')
 	db = mongoose.connect('mongodb://localhost/db_test');
 else
 	db = mongoose.connect('mongodb://localhost/db');
+
+module.exports = app;
+```
+
+## Export the App
+In order have the application visible to the integration tests you will need to export it.  This is done at the bottom of the app.js file.
+```
+module.exports = app;
 ```
 
 ## Mocha - Unit Testing the Controller
@@ -409,7 +417,41 @@ describe('Resource Controller Tests:', function()
 ```
 
 ## SuperTest - Integration Testing round-trip API calls
-This is an integration test 
+This is an integration test.  It will handle the API call all the way down to the database and back up.  Make sure to clean up the database by resetting it back to a clean state. 
 ```javascript
+var	should   = require('should'),
+	request  = require('supertest'),
+	app      = require('../app.js'),
+	db       = require('mongoose'),
+	Model    = db.model('someModel'),
+	agent    = request.agent(app);
 
+describe('Model Crud Tests', function()
+{
+	it('Should allow a resource to be posted and return a read and _id', function (done)
+	{
+		var modelPost = 
+		{
+			someProperty  : 'some value', 
+			someProperty2 : 'some value', 
+			someProperty3 : 'some value'
+		};
+
+		agent.post('/api/someProperty')
+			.send(modelPost)
+			.expect(200)
+			.end(function(err, results)
+			{
+				results.body.read.should.not.equal(false);
+				results.body.should.have.property('_id');
+				done();
+			});
+	});
+
+	afterEach(function (done)
+	{
+		Model.remove().exec();
+		done();
+	});
+});
 ```
