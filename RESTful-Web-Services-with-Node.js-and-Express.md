@@ -299,6 +299,8 @@ Install Gulp-Nodemon (A popular utility that restarts your server anytime a file
 Install Gulp-Mocha (A popular unit testing framework)
 Install Should (A popular assertion framework)
 Install Sinon (A popular spying and mocking framework)
+Install SuperTest (A popular integration testing framework)
+Install Gulp-Env (A popular environment variable management tool)
 ```
 npm install gulp --save
 npm install gulp -g
@@ -306,6 +308,8 @@ npm install gulp-nodemon --save
 npm install gulp-mocha --save
 npm install should --save
 npm install sinon --save
+npm install supertest --save-dev
+npm install gulp-env --save-dev
 ```
 
 ## Initialize and Run Gulp
@@ -338,7 +342,7 @@ gulp.task('test', function ()
 });
 ```
 
-## Mocha - Testing the Controller
+## Mocha - Unit Testing the Controller
 This is a unit test that will mock a database resource model and inject it into our controller code.  The test expects the controller to throw an error when someProperty does not exist in the request body.
 ```javascript
 var	should = require('should'),
@@ -388,4 +392,10 @@ describe('Resource Controller Tests:', function()
 		});
 	});
 });
+```
+
+## SuperTest - Integration Testing round-trip API calls
+This is an integration test 
+```javascript
+
 ```
