@@ -146,59 +146,133 @@ module.exports = function ()
 ```
 
 ## Resource API Routes
+I created a resource route '/api/skills' that will list all of this items in a single resource.  I am injecting the Mongoose Model into the controller to facilitate both modularity of the controller as well as enabling mocking when for test purposes.
+```javascript
+// Modules
+var	express    = require('express'),
+	router     = express.Router(),
+	db         = require('mongoose'),
+	controller = require('../controllers/api.resource.controller')(db.model('Skills'));
 
-## Filtering with the Query String
+// Routes
+router.route('/')
+	.get(controller.get)
+	.post(controller.post);
 
-## Getting a Single Item
+// Middleware to get document from the db
+router.use('/:id', controller.cacheId);
 
-## Posting Data
+router.route('/:id')
+	.get(controller.getById)
+	.put(controller.putById)
+	.patch(controller.patchById)
+	.delete(controller.deleteById);
 
-## Introduction
+module.exports = router;
+```
 
-## Using Body-parser
+## Resource API Controller
+The API methods are listed out as functions that accept the request and response as arguments.  I like this layout as it keeps the methods very organized.  For the routes that expect a parameter, I am caching the data from the database as middleware in order to streamline the code and reduce repetition.  Also, I am implementing links similar to the Base API route to facilitate self-documenting navigation through the api.
+```javascript
+// API Controller
+module.exports = function (model)
+{
+	return {
+		post : function (req, res)
+		{
+			var doc = new model(req.body);
 
-## Testing with Postman
+			doc.save(function (err)
+			{
+				if (err) return res.status(500).send(err);
+				res.status(201);
+				res.json(doc);
+			});
+		},
+		get : function (req, res)
+		{
+			model.find({}, function (err, docs)
+			{
+				if (err) return res.status(500).send(err);
 
-## Saving Data
+				// Create links
+				var _docs = [];
+				docs.forEach(function (doc, i)
+				{
+					doc = doc.toJSON();
+					doc.links = {};
+					doc.links.self = 'http://' + req.headers.host + req.baseUrl + '/' + doc._id;
+					_docs.push(doc);
+				});
 
-## Code Cleanup
+				res.status(200);
+				res.json(_docs);
+			});
+		},
+		cacheId : function (req, res, next)
+		{
+			model.findById(req.params.id, function (err, doc)
+			{
+				if (err) return res.status(500).send(err);
 
-## Injecting Our Model
+				if (doc)
+				{
+					req.doc = doc;
+					next();
+				}
+				else
+				{
+					res.status(404);
+					res.send('Document not found.');
+				}
+			});
+		},
+		getById : function (req, res)
+		{
+			res.status(200).json(req.doc);
+		},
+		putById : function (req, res)
+		{
+			for (var key in req.doc)
+			{
+				if (req.body[key] !== undefined)
+					req.doc[key] = req.body[key];
+			}
 
-## Updating Data
+			req.doc.save(function (err)
+			{
+				if (err) return res.status(500).send(err);
+				res.status(200);
+				res.json(req.doc);
+			});
+		},
+		patchById : function (req, res)
+		{
+			if (req.body._id !== undefined)
+				delete req.body._id;
 
-## Introduction
+			for (var key in req.doc)
+			{
+				if (req.body[key] !== undefined)
+					req.doc[key] = req.body[key];
+			}
 
-## Implementing Put
-
-## Testing Put
-
-## Middleware
-
-## Implementing Patch
-
-## Testing Patch
-
-## Implementing Remove
-
-## Testing
-
-## Introduction
-
-## Controllers
-
-## Postman and Bugs
-
-## Unit Tests with Mocha
-
-## Gulp-mocha
-
-## Integration Tests with Supertest
-
-## HATEOAS
-
-## Introduction
-
-## The Problem Around Navigating APIs
-
-## Adding Hypermedia to Our API
+			req.doc.save(function (err)
+			{
+				if (err) return res.status(500).send(err);
+				res.status(200);
+				res.json(req.doc);
+			});
+		},
+		deleteById : function (req, res)
+		{
+			req.doc.remove(function (err)
+			{
+				if (err) return res.status(500).send(err);
+				res.status(204);
+				res.send('Removed.');
+			});
+		}
+	};
+}
+```
