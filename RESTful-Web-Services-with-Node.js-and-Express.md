@@ -1,89 +1,82 @@
 attributed to Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
+# What Is REST?
+## Introduction
+Build a RESTful API with Node and Express
+- What REST really is
+- Set up Node and Express environment
+- Implementing Rest Verbs on an API
+- Unit Testing with Mocha and Sinon.js
+- Hypermedia for easy API navigation
+
 ## What Is REST?
 
-Introduction
+## Uniform Interface
 
-What Is REST?
+## Setting up Our Environment
 
-Uniform Interface
+## Getting Gulp Set Up
 
-Setting up Our Environment
+## Getting Data
 
-Getting Gulp Set Up
+## Introduction
 
-Summary
+## Implementing HTTP Get
 
-Getting Data
+## Wiring up to MongoDB and Mongoose
 
-Introduction
+## Filtering with the Query String
 
-Implementing HTTP Get
+## Getting a Single Item
 
-Wiring up to MongoDB and Mongoose
+## Posting Data
 
-Filtering with the Query String
+## Introduction
 
-Getting a Single Item
+## Using Body-parser
 
-Summary
+## Testing with Postman
 
-Posting Data
+## Saving Data
 
-Introduction
+## Code Cleanup
 
-Using Body-parser
+## Injecting Our Model
 
-Testing with Postman
+## Updating Data
 
-Saving Data
+## Introduction
 
-Code Cleanup
+## Implementing Put
 
-Injecting Our Model
+## Testing Put
 
-Summary
+## Middleware
 
-Updating Data
+## Implementing Patch
 
-Introduction
+## Testing Patch
 
-Implementing Put
+## Implementing Remove
 
-Testing Put
+## Testing
 
-Middleware
+## Introduction
 
-Implementing Patch
+## Controllers
 
-Testing Patch
+## Postman and Bugs
 
-Implementing Remove
+## Unit Tests with Mocha
 
-Summary
+## Gulp-mocha
 
-Testing
+## Integration Tests with Supertest
 
-Introduction
+## HATEOAS
 
-Controllers
+## Introduction
 
-Postman and Bugs
+## The Problem Around Navigating APIs
 
-Unit Tests with Mocha
-
-Gulp-mocha
-
-Integration Tests with Supertest
-
-Summary
-
-HATEOAS
-
-Introduction
-
-The Problem Around Navigating APIs
-
-Adding Hypermedia to Our API
-
-Summary
+## Adding Hypermedia to Our API
