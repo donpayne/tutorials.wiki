@@ -416,7 +416,7 @@ describe('Resource Controller Tests:', function()
 });
 ```
 
-## SuperTest - Integration Testing round-trip API calls
+## SuperTest - Integration Testing the API
 This is an integration test.  It will handle the API call all the way down to the database and back up.  Make sure to clean up the database by resetting it back to a clean state. 
 ```javascript
 var	should   = require('should'),
