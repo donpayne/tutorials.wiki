@@ -33,14 +33,32 @@ By default, the web is responsive in its implementation of html markup.  Don't s
 When floating elements, it is important to set the display to 'block' to ensure that the height of the container element is not collapsed to 0.  Another nice benefit of 'block' is that it will cause the elements to expand to the full with of it's container.
 
 ## Progressive Enhancement and Hierarchy
+The practice of adding technology in layers to a website to ensure that if all else fails, content can still be accessed. Emphasizes the "separation of concerns."
+
+HTML (content) > CSS (presentation) > Javascript (behavior)
 
 ## HTML5 Sectioning Elements
+Sectioning elements are elements whose intended use is to divide content up into logical sections. This allows for the creation of a semantic outline and for styles to be applied to grouped content.
+
+* Address
+* Article
+* Aside
+* Header
+* Footer
+* Section
+* Nav
+* Div
 
 ## Using HTML5 Sectioning Elements
+What does it mean to have HTML that is Semantic?  To use the most descriptive and meaningful elements as possible when marking up your content. 
+
+This one of the keys motivations for Custom Elements in the Web Components Specification under the W3C.  For more info see [webcomponents.org](http://webcomponents.org/).
 
 ## HTML5 Sectioning Elements Continued
+Go through the HTML markup and section off each logical group of content in the most appropriate use of sectioning elements.
 
 ## Building Navigation
+
 
 ## Adding Images
 
@@ -101,4 +119,3 @@ When floating elements, it is important to set the display to 'block' to ensure 
 ## Testing: Validation, Contrast, and Cross-browser
 
 ## Final Notes on CSS Architecture
-
