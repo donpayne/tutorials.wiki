@@ -39,7 +39,7 @@ The practice of adding technology in layers to a website to ensure that if all e
 HTML (content) > CSS (presentation) > Javascript (behavior)
 
 ## HTML5 Sectioning Elements
-Sectioning elements are elements whose intended use is to divide content up into logical sections. This allows for the creation of a semantic outline and for styles to be applied to grouped content. There is a good article [here](http://blog.teamtreehouse.com/use-html5-sectioning-elements) explaining how to use sectioning elements.
+Sectioning elements are elements whose intended use is to divide content up into logical sections. This allows for the creation of a semantic outline and for styles to be applied to grouped content.  For more info see [How to Use The HTML5 Sectioning Elements](http://blog.teamtreehouse.com/use-html5-sectioning-elements).
 
 * Address
 * Article
