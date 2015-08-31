@@ -338,7 +338,7 @@ gulp.task('test', function ()
 });
 ```
 
-## Mocha Controller Tests
+## Mocha - Testing the Controller
 This is a unit test that will mock a database resource model and inject it into our controller code.  The test expects the controller to throw an error when someProperty does not exist in the request body.
 ```javascript
 var	should = require('should'),
