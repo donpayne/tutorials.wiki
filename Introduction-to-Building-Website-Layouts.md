@@ -1,4 +1,3 @@
-# Introduction to Building Website Layouts
 *by Susan Simkins, [www.pluralsight.com](http://www.pluralsight.com/courses/introduction-building-website-layouts-2184)*
 
 ## Analyzing Layouts
