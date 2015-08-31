@@ -337,3 +337,40 @@ gulp.task('test', function ()
 		.pipe(mocha({ reporter: 'nyan' }));
 });
 ```
+
+## Mocha Controller Tests
+This is a unit test that will mock a database resource model and inject it into our controller code.  The test expects the controller to throw an error when someProperty does not exist in the request body.
+```javascript
+var	should = require('should'),
+	sinon  = require('sinon');
+
+describe('Resource Controller Tests:', function()
+{
+	describe('Post', function()
+	{
+		it('should not allow an empty someProperty on post', function()
+		{
+			var Model = function (model) { this.save = function () {} };
+
+			var req = 
+			{
+				// body: { someProperty: 'Blah' }
+				body: {}
+			};
+
+			var res = 
+			{
+				status : sinon.spy(),
+				send   : sinon.spy()
+			};
+
+			var Controller = require('../app/controllers/api.resource.controller.js')(Model);
+			Controller.post(req,res);
+
+			res.status.calledWith(400).should.equal(true, 'Bad Status ' + res.status.args[0][0]);
+			res.send.calledWith('someProperty is required').should.equal(true);
+		});
+	});
+});
+```
+
