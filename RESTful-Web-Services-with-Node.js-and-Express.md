@@ -432,7 +432,7 @@ describe('Model Crud Tests', function()
 	{
 		var modelPost = 
 		{
-			someProperty  : 'some value', 
+			someProperty1 : 'some value', 
 			someProperty2 : 'some value', 
 			someProperty3 : 'some value'
 		};
