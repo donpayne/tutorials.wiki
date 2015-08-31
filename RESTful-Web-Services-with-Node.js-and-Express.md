@@ -12,7 +12,7 @@ Build a RESTful API with Node and Express
 ## What Is REST?
 **Re**presentational **S**tate **T**ransfer
 
-
+Everything the server needs to process an incoming request should be stored in the request.  The server should not have to store information about the client in order to fulfill the request.
 
 ## Uniform Interface
 
