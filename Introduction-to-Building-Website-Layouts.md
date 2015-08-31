@@ -52,7 +52,7 @@ Sectioning elements are elements whose intended use is to divide content up into
 ## Using HTML5 Sectioning Elements
 What does it mean to have HTML that is Semantic?  To use the most descriptive and meaningful elements as possible when marking up your content. 
 
-This one of the keys motivations for Custom Elements in the Web Components Specification under the W3C.  For more info see [webcomponents.org](http://webcomponents.org/).
+This is one of the key motivations for Custom Elements in the Web Components Specification under the W3C.  For more info see [webcomponents.org](http://webcomponents.org/).
 
 ## HTML5 Sectioning Elements Continued
 Go through the HTML markup and section off each logical group of content in the most appropriate use of sectioning elements.
