@@ -308,6 +308,7 @@ npm install should --save
 npm install sinon --save
 ```
 
+## Initialize and Run Gulp
 In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.  The following code will create a task to launch the application and run all of our Mocha Tests.
 ```javascript
 // Modules
