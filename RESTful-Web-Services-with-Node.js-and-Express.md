@@ -1,9 +1,7 @@
 Inspired by Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
 # What Is REST?
-**Re**presentational **S**tate **T**ransfer
-
-Everything the server needs to process an incoming request should be stored in the request.  The server should not have to store information about the client in order to fulfill the request.
+In computing, Representational State Transfer (REST) is a software architecture style for building scalable web services. REST gives a coordinated set of constraints to the design of components in a distributed hypermedia system that can lead to a higher performing and more maintainable architecture.
 
 ## Uniform Interface
 The interface should manage requested actions against one or more Resources.  A Resource is a 'Noun' or 'Thing'.  In coming requests use 'Verbs' to determine what the user wants to do with the Resource: 
