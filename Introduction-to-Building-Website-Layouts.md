@@ -11,6 +11,7 @@ Many sites have common layout elements.
 * Footer
 
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Nokia-USA-vs-Samsung-Wirify-wireframe-comparison.png)
+
 ## Analyzing UI Patterns
 Use and arrange common components to feature what is important in your site.
 
@@ -24,13 +25,12 @@ Organize the layout using the **Mobile First** methodology.  Start small, then w
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-location.jpg)
 ![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-menu.jpg)
 
-## Analyzing Layouts
-
-## Analyzing UI Patterns
-
-## Website Plan and Analyzing Patterns
-
 ## The Fluid Nature of the Web
+By default, the web is responsive in its implementation of html markup.  Don't screw it up by setting static widths to everything. Instead, use % widths to maintain fluidity.
+
+**Note**
+
+When floating elements, it is important to set the display to 'block' to ensure that the height of the container element is not collapsed to 0.  Another nice benefit of 'block' is that it will cause the elements to expand to the full with of it's container.
 
 ## Progressive Enhancement and Hierarchy
 
