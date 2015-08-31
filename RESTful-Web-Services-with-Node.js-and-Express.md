@@ -1,14 +1,5 @@
 attributed to Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
-# What Is REST?
-## Introduction
-Build a RESTful API with Node and Express
-- What REST really is
-- Set up Node and Express environment
-- Implementing Rest Verbs on an API
-- Unit Testing with Mocha and Sinon.js
-- Hypermedia for easy API navigation
-
 ## What Is REST?
 **Re**presentational **S**tate **T**ransfer
 
@@ -22,37 +13,10 @@ The interface should manage requested actions against one or more Resources.  A 
 - PATCH
 - DELETE
 
-## Setting up Our Environment
-Install [Node.js](https://nodejs.org).  NPM (node package manager) will be installed along with Node.js.  
-
-In your project folder create a package.json file using NPM.
-```
-npm init
-```
-
-Install Express locally.
+## Getting Gulp Set Up
+Install Express and Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  Install the Gulp-Nodemon module.  Nodemon is a utility that restarts your server anytime a file is updated.
 ```
 npm install express --save
-```
-
-In your project folder create a app.js file to run your application.
-```
-var express = require('express');
-
-var app = express();
-
-app.use('/', function(req,res){
-	res.send('Welcome to my API!');
-});
-
-app.listen(8000, function(){
-	console.log('Listening on port 8000');
-});
-```
-
-## Getting Gulp Set Up
-Install Gulp both locally and globally.  The global install will allow you to run Gulp from the command line.  Install Nodemon to restart the server every time a file gets updated.
-```
 npm install gulp --save
 npm install gulp -g
 npm install gulp-nodemon --save
@@ -78,30 +42,111 @@ gulp.task('default', function(){
 });
 ```
 
-# Getting Data
-## Introduction
-Build a RESTful API with Node and Express
-- Implement the HTTP Get verb
-- Get a list of items or just one
-- Wire up to MongoDB
-- Search for items
-
-## Implementing HTTP Get
-Create an Express Router object in the app.js file.
+## Install Body Parser
 ```
-var bookRouter = express.Router();
-
-bookRouter.route('/Books')
-    .get(function(req,res){
-
-        var responseJson = {hello: "This is my api"};
-        res.json(responseJson);
-    });
-
-app.use('/api', bookRouter);
+npm install body-parser --save
 ```
 
-## Wiring up to MongoDB and Mongoose
+Include it in your app.js file and run it as middleware against every request
+```
+// Modules
+var	express        = require('express'),
+	bodyParser     = require('body-parser');
+
+// Middleware
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json()); 
+```
+
+## Setup Express Routes
+I like to setup routes dynamically at start up based on the route files residing in my Routes folder.
+```
+// Modules
+var	fs   = require('fs'),
+	path = require('path');
+
+// Routing
+module.exports = function (app)
+{
+	var folder = './app/routes';
+
+	fs.readdir(folder, function (err, files)
+	{
+		if (err) return err;
+
+		files.forEach(function (file)
+		{
+			var route    = parseRoute(file);
+			var resource = '.' + folder + '/' + file;
+			app.use(route, require(resource));
+
+			if (route === '/index')
+			{
+				app.use('/', require(resource));
+				app.use('/index.html', require(resource));
+			}
+		});
+	});
+
+	function parseRoute (file)
+	{
+		var name = path.parse(file).name.split('.');
+
+		if (name.slice(-1)[0] === 'route')
+			name.pop()
+
+		return '/' + name.join('/');
+	}
+};
+```
+
+## Base API Route
+In order to have the API somewhat self-documenting. I created a base route '/api' that will list all of my resources.
+
+```
+// Modules
+var	express    = require('express'),
+	router     = express.Router(),
+	controller = require('../controllers/api.controller')();
+
+// Routes
+router.route('/')
+	.get(controller.get);
+
+module.exports = router;
+```
+
+## Base API Controller
+The GET route will get the models (resources) from MongoDB and display them with links.
+```
+// Modules
+var	db = require('mongoose'),
+	_  = require('underscore');
+
+// API Controller
+module.exports = function ()
+{
+	return {
+		get : function (req, res)
+		{
+			var resources = [];
+			_.each(db.models, function (model)
+			{
+				var resource = {};
+				resource.resource = model.modelName.toLowerCase();
+				resource.links = {};
+				resource.links.self = 'http://' + req.headers.host + req.baseUrl + '/' + resource.resource;
+				resources.push(resource);
+			});
+
+			res.status(200);
+			res.json(resources);
+		}
+	};
+}
+```
+
+## Resource API Routes
 
 ## Filtering with the Query String
 
