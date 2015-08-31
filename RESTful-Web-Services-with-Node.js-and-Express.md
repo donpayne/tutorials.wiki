@@ -18,7 +18,7 @@ The interface should manage requested actions against one or more Resources.  A 
 npm install body-parser --save
 ```
 
-Include it in your app.js file and run it as middleware against every request
+Include it in your app.js file and run it as middleware against every request.  If you are using a headless requests tool, don't forget to include a Header for 'Content-Type = application/json' to let the server know that you are sending JSON data.
 ```javascript
 // Modules
 var	express        = require('express'),
