@@ -316,9 +316,11 @@ npm install gulp-env --save-dev
 In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.  The following code will create a task to launch the application and run all of our Mocha Tests.
 ```javascript
 // Modules
-var	gulp    = require('gulp'),
-	nodemon = require('gulp-nodemon'),
-	mocha   = require('gulp-mocha');
+var	gulp      = require('gulp'),
+	nodemon   = require('gulp-nodemon'),
+	mocha     = require('gulp-mocha'),
+	env       = require('gulp-env'),
+	supertest = require('supertest');
 
 gulp.task('default', function ()
 {
@@ -337,9 +339,21 @@ gulp.task('default', function ()
 
 gulp.task('test', function ()
 {
+	env({ vars: { ENV: 'Test'}});
 	gulp.src('./app/tests/*.js', { read: false })
 		.pipe(mocha({ reporter: 'nyan' }));
 });
+```
+
+## Separate PROD and TEST environments
+In the app.js file handle the database connection depending on what environment the application is being run in.
+```
+var db;
+
+if (process.env.ENV == 'Test')
+	db = mongoose.connect('mongodb://localhost/db_test');
+else
+	db = mongoose.connect('mongodb://localhost/db');
 ```
 
 ## Mocha - Unit Testing the Controller
