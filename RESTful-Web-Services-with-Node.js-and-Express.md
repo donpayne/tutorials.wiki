@@ -23,10 +23,11 @@ The interface should manage requested actions against one or more Resources.  A 
 - DELETE
 
 ## Setting up Our Environment
-Install [Node.js](https://nodejs.org).  NPM (Node Package Manager) will be installed along with Node.js.  Then install Express via NPM:
-`
+Install [Node.js](https://nodejs.org).  NPM (Node Package Manager) will be installed along with Node.js.  
+Then install Express via NPM:
+```
 npm install express --save
-`
+```
 
 ## Getting Gulp Set Up
 
