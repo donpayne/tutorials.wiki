@@ -23,7 +23,7 @@ npm install gulp-nodemon --save
 ```
 
 In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.
-```
+```javascript
 var gulp = require('gulp'),
     nodemon = require('gulp-nodemon');
 
@@ -48,7 +48,7 @@ npm install body-parser --save
 ```
 
 Include it in your app.js file and run it as middleware against every request
-```
+```javascript
 // Modules
 var	express        = require('express'),
 	bodyParser     = require('body-parser');
@@ -60,7 +60,7 @@ app.use(bodyParser.json());
 
 ## Setup Express Routes
 I like to setup routes dynamically at start up based on the route files residing in my Routes folder.
-```
+```javascript
 // Modules
 var	fs   = require('fs'),
 	path = require('path');
@@ -102,8 +102,7 @@ module.exports = function (app)
 
 ## Base API Route
 In order to have the API somewhat self-documenting. I created a base route '/api' that will list all of my resources.
-
-```
+```javascript
 // Modules
 var	express    = require('express'),
 	router     = express.Router(),
@@ -118,7 +117,7 @@ module.exports = router;
 
 ## Base API Controller
 The GET route will get the models (resources) from MongoDB and display them with links.
-```
+```javascript
 // Modules
 var	db = require('mongoose'),
 	_  = require('underscore');
