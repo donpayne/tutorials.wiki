@@ -51,10 +51,32 @@ app.listen(8000, function(){
 ```
 
 ## Getting Gulp Set Up
-Install Gulp both locally and globally.  The global install will allow you to run Gulp from the command line.
+Install Gulp both locally and globally.  The global install will allow you to run Gulp from the command line.  Install Nodemon to restart the server every time a file gets updated.
 ```
 npm install gulp --save
 npm install gulp -g
+npm install gulp-nodemon --save
+```
+
+In the project folder create a gulpfile.js file.  This will handle starting our server and running tasks.
+```
+var gulp = require('gulp'),
+    nodemon = require('gulp-nodemon');
+
+
+gulp.task('default', function(){
+    nodemon({
+        script: 'app.js',
+        ext: 'js',
+        env: {
+            PORT:8000
+        },
+        ignore: ['./node_modules/**']
+    })
+    .on('restart', function(){
+        console.log('Restarting');
+    });
+});
 ```
 
 ## Getting Data
