@@ -141,14 +141,10 @@ block styles
 
 block content
 
-	//- Header
-	//- ==================================================
-
 	//- Logo
-	//- ==================================================
-		
 	//- Navigation
-	//- ==================================================
+	//- Hero
+	//- Featured Content
 
 block scripts
 	script(src="/_components/cookies.js")
