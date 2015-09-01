@@ -154,12 +154,9 @@ block scripts
 	script(src="/_components/cookies.js")
 	script(src="/js/jade-runtime.js")
 	script(src="/js/jade-templates.js")
-
 	script(src="http://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js")
 	script(src="https://maps.googleapis.com/maps/api/js")
 	script(src="/js/page-loader.min.js")
 	script(src="/js/carousel.min.js")
-
-	//- Custom Script
 	script(src="/js/custom.js")
 ```
