@@ -157,7 +157,7 @@ block scripts
 	script(src="/js/custom.js")
 ```
 
-## Using Jade for Client-side Templating
+## Client-side Jade Templating
 Jade is a powerful JavaScript HTML template engine, which is concise and powerful. Due to its awesome syntax and powerful features, it almost become the default template engine for node.js web servers.
 
 Jade is well known as a server-side HTML template, but actually it can also be used as a client-side template engine, which is barely known by people!
