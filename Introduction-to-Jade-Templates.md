@@ -156,3 +156,69 @@ block scripts
 	script(src="/js/carousel.min.js")
 	script(src="/js/custom.js")
 ```
+
+## Using Jade for Client-side Templating
+Jade is a powerful JavaScript HTML template engine, which is concise and powerful. Due to its awesome syntax and powerful features, it almost become the default template engine for node.js web servers.
+
+Jade is well known as a server-side HTML template, but actually it can also be used as a client-side template engine, which is barely known by people!
+
+I prefer to dynamically compile all of my client-side templates anytime a change is made to a jade file.  To do this I have created a compile script to do the actual processing.  I am using file system watchers to monitor when files are created or edited.  When this occurs I then process the compile script that will deliver a single javascript file with all of my jade files converted into functions that are then available to the client.
+```javascript
+// Modules
+var jade = require('jade');
+var fs   = require('fs');
+var q    = require('q');
+
+// Jade Compiling
+module.exports = function ()
+{
+	var folder = './app/views/client';
+
+	var compiler = function ()
+	{
+		var p = q.defer();
+		fs.readdir(folder, function (err, files)
+		{
+			if (err) throw err;
+
+			var templates = [];
+			files.forEach(function (file)
+			{
+				// Compile the template to a function string
+				var template = (file.split('.'))[0];
+				templates.push(jade.compileFileClient(folder + '/' + file, { name: template }));
+			});
+
+			p.resolve(templates);
+		});
+
+		// Maybe you want to compile all of your templates to a templates.js file and serve it to the client
+		p.promise.then(function (templates)
+		{
+			console.log('Compiled Jade Templates');
+			fs.writeFileSync('./public/js/jade-templates.js', templates.join('\n\n'));
+		});
+	};
+
+	// File System Watcher
+	fs.readdir(folder, function (err, files)
+	{
+		if (err) throw err;
+
+		files.forEach(function (file)
+		{
+			fs.watchFile(folder + '/' + file, function (curr, prev)
+			{
+				// File has changed
+				if (curr !== prev) setTimeout(function () { compiler(); }, 1000);
+			});
+		});
+	});
+};
+```
+
+Remember to include the jade-runtime.js file in the client-side markup.  This file can be copied from the node-modules folder where jade was installed.  Then also include the output of the jade compiler, jade-templates.js.
+```javascript
+script(src="/js/jade-runtime.js")
+script(src="/js/jade-templates.js")
+```
