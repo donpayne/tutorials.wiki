@@ -115,13 +115,13 @@ module.exports = function ()
 ```
 
 ## Resource API Routes
-I created a resource route '/api/skills' that will list all of this items in a single resource.  I am injecting the Mongoose Model into the controller to facilitate both modularity of the controller as well as enabling mocking when for test purposes.
+I created a resource route '/api/someResource' that will list all of this items in a single resource.  I am injecting the Mongoose Model into the controller to facilitate both modularity of the controller as well as enabling mocking when for test purposes.
 ```javascript
 // Modules
 var	express    = require('express'),
 	router     = express.Router(),
 	db         = require('mongoose'),
-	controller = require('../controllers/api.resource.controller')(db.model('Skills'));
+	controller = require('../controllers/api.resource.controller')(db.model('someResource'));
 
 // Routes
 router.route('/')
