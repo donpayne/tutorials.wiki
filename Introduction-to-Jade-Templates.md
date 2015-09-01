@@ -130,7 +130,7 @@ html(lang="en")
 ```
 
 ## Site Pages
-Now that our layout is complete we only need to add markup, styles and javascript that will be specific to each page on our site.
+Now that our layout is complete we only need to add markup, styles and javascript that will be specific to each page on our site.  Notice how little code is needed to augment each page when using a layout.
 ```
 extends ./layout.jade
 
