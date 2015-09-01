@@ -9,4 +9,4 @@ A few recommendations to get the most out of Jade
 - Create jade fragments that can be included as needed (i.e., headers, footers, etc)
 - Create client-side jade fragments to render changes to the DOM
 - Pass data to the template that is clean and ready to present
-- NEVER EDIT THE DOM DIRECTLY,  NO
+- NEVER EDIT THE DOM DIRECTLY, NO MATTER HOW SMALL THE CHANGE!!!
