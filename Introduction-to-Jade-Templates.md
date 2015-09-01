@@ -217,6 +217,7 @@ module.exports = function ()
 };
 ```
 
+## Expose Templates to the Client
 Remember to include the jade-runtime.js file in the client-side markup.  This file can be copied from the node-modules folder where jade was installed.  Then also include the output of the jade compiler, jade-templates.js.
 ```javascript
 script(src="/js/jade-runtime.js")
