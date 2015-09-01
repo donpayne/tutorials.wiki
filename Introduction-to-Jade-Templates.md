@@ -26,7 +26,7 @@ app.set('view engine', 'jade');
 app.set('views', __dirname + '/app/views');
 ```
 
-## The Layout
+## Layout Template
 Setup a layout.jade file with all of the boilerplate markup, styles and javascript that will be consumed by all of your pages.
 ```javascript
 
@@ -129,7 +129,7 @@ html(lang="en")
 		block scripts
 ```
 
-## Site Pages
+## Page Specific Template
 Now that our layout is complete we only need to add markup, styles and javascript that will be specific to each page on our site.  Notice how little code is needed to augment each page when using a layout.
 ```
 extends ./layout.jade
