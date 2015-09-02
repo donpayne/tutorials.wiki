@@ -218,3 +218,62 @@ describe('create album', function ()
 	});
 });
 ```
+
+## Example 6 - Calling an External Service
+It can be helpful to have tests for an external service used by your app. If you rely on external services and you have tests for them then when your app breaks it easier to determine if the problem is with your code base or the external service.
+
+Mocha makes it easily to asynchronously test an api endpoint. Here’s a test I have for flickr’s public feed api:
+```javascript
+// flickr public feed api
+function API (params) 
+{
+	this.uri = 'http://api.flickr.com/services/feeds/photos_public.gne';
+	this.qs = 
+	{
+		tags: params.tags || '',
+		tagmode: params.tagmode || '',
+		format: params.format || 'json'
+	};
+}
+
+// test
+describe('flickr public feed api', function () 
+{
+	it('should return expected json format', function (done) 
+	{
+		var apiTest = new API(
+		{
+			tags: 'california',
+			tagmode: 'all'
+		});
+
+		request.get(apiTest, function (error, response, body) 
+		{
+			response.statusCode.should.equal(200, 'Invalid http status code');
+
+			var json = jsonpHelper.parseJSONP(body);
+			json.should.have.property('items');
+
+			var photos = json.items;
+			photos.should.be.an.instanceOf(Array);
+
+			photos.forEach(function (photo) 
+			{
+				photo.should.have.keys(
+					'title',
+					'link',
+					'media',
+					'date_taken',
+					'description',
+					'published',
+					'author',
+					'author_id',
+					'tags'
+				);
+			});
+
+			done();
+		});
+	});
+});
+```
