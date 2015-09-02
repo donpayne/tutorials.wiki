@@ -169,7 +169,7 @@ describe('upload', function()
 {
 	it('a file', function(done) 
 	{
-		request.post('/api/attachments')
+		agent.post('/api/attachments')
 			.field('extra_info', '{"in":"case you want to send json along with your file"}')
 			.attach('image', 'path/to/file.jpg')
 			.end(function(err, res) 
@@ -188,7 +188,7 @@ describe('create album', function ()
 {
 	it('valid ', function (done) 
 	{
-		request.post('/api/albums')
+		agent.post('/api/albums')
 			.set('Authorization', 'Token eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.IjkxMTg3NTk1ODg2MCI.gq32xfcOhv5AiZXJup5al1DGG0piyGWnrjZ5NouauCU')
 			.field('Content-Type', 'multipart/form-data')
 			.field('name', 'moni')
