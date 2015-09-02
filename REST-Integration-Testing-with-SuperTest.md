@@ -196,11 +196,11 @@ describe('create album', function ()
 			.field('caption', 'nature')
 			.field('contacts', '["' + 911354971564 + '","' + 919092888819 + '"]')
 			.field('dimensions', 
-				'{"photo1":{"height": 10, "width": 10}, 
-				"photo2":{"height": 20, "width": 20}, 
-				"photo3":{"height": 20, "width": 20}, 
-				"photo4":{"height": 20, "width": 20}, 
-				"photo5":{"height": 20, "width": 20}}'
+				'{"photo1":{"height": 10, "width": 10}, ' + 
+				'"photo2":{"height": 20, "width": 20}, ' + 
+				'"photo3":{"height": 20, "width": 20}, ' + 
+				'"photo4":{"height": 20, "width": 20}, ' + 
+				'"photo5":{"height": 20, "width": 20}}'
 			)
 			.attach('photo1', '/home/monica/Desktop/pic/1.jpeg')
 			.attach('photo2', '/home/monica/Desktop/pic/2.jpeg')
