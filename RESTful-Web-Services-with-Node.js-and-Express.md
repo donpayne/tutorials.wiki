@@ -70,7 +70,7 @@ module.exports = function (app)
 ```
 
 ## Base API Route
-In order to have the API somewhat self-documenting. I created a base route '/api' that will list all of my resources.
+In order to have the API somewhat self-documenting. I created a base route '/api' that will list all of my resources.  In this example I will be using data from MongoDB via the Mongoose ODM.
 ```javascript
 // Modules
 var	express    = require('express'),
