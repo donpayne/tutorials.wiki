@@ -8,7 +8,7 @@ If your routes depend on accessing a database or api I recommend mocking that da
 More examples on [GitHub](https://github.com/visionmedia/supertest)
 
 ## Installing Gulp and Testing Tools
-- Gulp locally - Install locally and globally to allow you to run Gulp from the command line.  
+- Gulp - Install locally and globally to allow you to run Gulp from the command line.  
 - Gulp-Nodemon - (A popular utility that restarts your server anytime a file is updated)
 - Gulp-Mocha - (A popular unit testing framework)
 - Should - (A popular assertion framework)
