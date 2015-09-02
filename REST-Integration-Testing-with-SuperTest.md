@@ -8,13 +8,13 @@ If your routes depend on accessing a database or api I recommend mocking that da
 More examples on [GitHub](https://github.com/visionmedia/supertest)
 
 ## Installing Gulp and Testing Tools
-Install Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  
-Install Gulp-Nodemon (A popular utility that restarts your server anytime a file is updated)
-Install Gulp-Mocha (A popular unit testing framework)
-Install Should (A popular assertion framework)
-Install Sinon (A popular spying and mocking framework)
-Install SuperTest (A popular integration testing framework)
-Install Gulp-Env (A popular environment variable management tool)
+- Install Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  
+- Install Gulp-Nodemon (A popular utility that restarts your server anytime a file is updated)
+- Install Gulp-Mocha (A popular unit testing framework)
+- Install Should (A popular assertion framework)
+- Install Sinon (A popular spying and mocking framework)
+- Install SuperTest (A popular integration testing framework)
+- Install Gulp-Env (A popular environment variable management tool)
 ```
 npm install gulp --save
 npm install gulp -g
