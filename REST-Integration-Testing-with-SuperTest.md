@@ -1,4 +1,4 @@
-Inspired by examples found on *www.pluralsight.com and www.codeforgeek.com*
+Inspired by examples found around the web.
 
 # What Is SuperTest?
 Node web application routes can be tested using the Supertest library.  Supertest can start up a node app, make http requests to routes, and run assertions on http responses.  It can pass parameters to routes and run assertions on things like the response http status code, content type, and execute regular expressions against the response body.
