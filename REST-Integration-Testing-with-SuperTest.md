@@ -5,6 +5,8 @@ Node web application routes can be tested using the Supertest library.  Supertes
 
 If your routes depend on accessing a database or api I recommend mocking that data for your route tests.  This way your database or api won’t influence your route test results.
 
+More examples on [GitHub](https://github.com/visionmedia/supertest)
+
 ## Installing Gulp and Testing Tools
 Install Gulp locally.  Additionally install Gulp globally to allow you to run Gulp from the command line.  
 Install Gulp-Nodemon (A popular utility that restarts your server anytime a file is updated)
