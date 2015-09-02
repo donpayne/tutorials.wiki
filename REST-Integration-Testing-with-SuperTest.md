@@ -86,7 +86,8 @@ var	should   = require('should'),
 ```
 
 ## Example 1 - Expect returned property and id
-describe('Post', function()
+```javascript
+describe('POST /items', function()
 {
 	it('should allow a resource to be posted and return someProperty and id', function (done)
 	{
@@ -96,7 +97,7 @@ describe('Post', function()
 			someProperty : true
 		};
 
-		agent.post('/api/someResource')
+		agent.post('/api/items')
 			.set('Accept', 'application/json')
 			.send(modelPost)
 			.expect('Content-Type', 'application/json; charset=utf-8')
@@ -119,7 +120,8 @@ describe('Post', function()
 ```
 
 ## Example 2 - Expect returned Array
-describe('Get', function()
+```javascript
+describe('GET /items', function()
 {
 	it('should respond with a successful array', function (done) 
 	{
@@ -136,3 +138,81 @@ describe('Get', function()
 			});
 	});
 });
+```
+
+## Example 3 - Expect Order
+Expectations are run in the order of definition. This characteristic can be used to modify the response body or headers before executing an assertion.  If you pass done in the .expect method, you don't have to use the .end method.
+```javascript
+describe('GET /user', function()
+{
+	it('user.name should be an case-insensitive match for "tobi"', function (done)
+	{
+		agent.get('/api/user')
+		.set('Accept', 'application/json')
+		.expect(function (res) 
+		{
+			res.body.id   = 'some fixed id';
+			res.body.name = res.body.name.toUpperCase();
+		})
+		.expect(200, 
+		{
+			id: 'some fixed id',
+			name: 'TOBI'
+		}, done);
+	});
+});
+```
+
+## Example 4 - Expect Attachment Upload
+```javascript
+describe('upload', function() 
+{
+	it('a file', function(done) 
+	{
+		request.post('/api/attachments')
+			.field('extra_info', '{"in":"case you want to send json along with your file"}')
+			.attach('image', 'path/to/file.jpg')
+			.end(function(err, res) 
+			{
+				expect(err).to.not.exist;
+				res.should.have.status(200);
+				done();
+			});
+	});
+});
+```
+
+## Example 5 - Expect Multiple Attachment Uploads
+```javascript
+describe('create album', function () 
+{
+	it('valid ', function (done) 
+	{
+		request.post('/api/albums')
+			.set('Authorization', 'Token eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.IjkxMTg3NTk1ODg2MCI.gq32xfcOhv5AiZXJup5al1DGG0piyGWnrjZ5NouauCU')
+			.field('Content-Type', 'multipart/form-data')
+			.field('name', 'moni')
+			.field('description', 'Nature+Pics')
+			.field('caption', 'nature')
+			.field('contacts', '["' + 911354971564 + '","' + 919092888819 + '"]')
+			.field('dimensions', 
+				'{"photo1":{"height": 10, "width": 10}, 
+				"photo2":{"height": 20, "width": 20}, 
+				"photo3":{"height": 20, "width": 20}, 
+				"photo4":{"height": 20, "width": 20}, 
+				"photo5":{"height": 20, "width": 20}}'
+			)
+			.attach('photo1', '/home/monica/Desktop/pic/1.jpeg')
+			.attach('photo2', '/home/monica/Desktop/pic/2.jpeg')
+			.attach('photo3', '/home/monica/Desktop/pic/3.jpeg')
+			.attach('photo4', '/home/monica/Desktop/pic/4.jpeg')
+			.attach('photo5', '/home/monica/Desktop/pic/5.jpeg')
+			.end(function (err, res) 
+			{
+				expect(err).to.not.exist;
+				res.should.have.status(200);
+				done();
+			});
+	});
+});
+```
