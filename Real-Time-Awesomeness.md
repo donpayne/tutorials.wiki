@@ -1,7 +1,7 @@
 ![](https://raw.githubusercontent.com/donpayne/tutorials/master/Real%20Time%20Awesomeness/post_05.png)
 
 # Real Time APIs with Node.js, MongoDB, and Socket.io
-So I had a thought, "Can't I implement Two-Way Binding on my server like I am on my client".  
+So I had a thought, "Can't I implement Two-Way Binding on my server like I can on my client".  
 
 Oh Yeah!  In the client I would use Two-Way Binding (in an MVC paradigm) to ensure that any change made in a view would persist to the model, handled by controllers, and sent back to the view to update any other elements that may need to react to those changes.
 
