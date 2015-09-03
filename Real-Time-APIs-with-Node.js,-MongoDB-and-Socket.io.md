@@ -1,4 +1,11 @@
 # Real Time Awesomeness
+So I had a thought, "Can't I implement Two-Way Binding on my server like I am on my client".  
+
+Oh Yeah!  In the client I would use Two-Way Binding (in an MVC paradigm) to ensure that any change made in a view would persist to the model, handled by controllers, and sent back to the view to update any other elements that may need to react to those changes.
+
+Well, we can also do this on our Node.js server to keep changes made by one client bound to all other connected clients.  To do this we need to ensure that we are first persisting our changes to the database (in this case MongoDB).  In the interest of ensuring that any change to a collection's documents are handled in the same manner, we will attach an event emitter to the database event (in this case, post change) and emit the change out to all of our connected clients via Socket.io.
+
+This is my implementation of server-side Two-Way Binding.
 
 ## Initializing Socket.io Connections
 Load Event Emitters from the MongoDB models and pass in the io listener and socket.
