@@ -15,7 +15,7 @@ var io = require('socket.io').listen(server);
 // Socket.io Connection
 io.sockets.on('connection', function (socket) 
 {
-	// Load event emitters fro each connected socket into the DB models
+	// Load event emitters from each connected socket into the DB models
 	require('./app/models/products').loadEventEmitter(io, socket);
 	require('./app/models/tests').loadEventEmitter(io, socket);
 	require('./app/models/results').loadEventEmitter(io, socket);
