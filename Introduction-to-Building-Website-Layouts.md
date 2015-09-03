@@ -1,5 +1,7 @@
 Inspired by Susan Simkins, *[www.pluralsight.com](http://www.pluralsight.com/courses/introduction-building-website-layouts-2184)*
 
+![](https://raw.githubusercontent.com/donpayne/tutorials/master/Introduction%20to%20Building%20Website%20Layouts/post_01.png)
+
 ## Analyzing Layouts
 Many sites have common layout elements.  
 * Primary Navigation
