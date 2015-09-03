@@ -1,5 +1,7 @@
 Inspired by Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
+![](https://raw.githubusercontent.com/donpayne/tutorials/master/RESTful%20Web%20Services%20with%20Node.js%20and%20Express/post_02.png)
+
 # What Is REST?
 REST is the underlying architectural principle of the web. The amazing thing about the web is the fact that clients (browsers) and servers can interact in complex ways without the client knowing anything beforehand about the server and the resources it hosts. The key constraint is that the server and client must both agree on the media used, which in the case of the web is HTML.
 
