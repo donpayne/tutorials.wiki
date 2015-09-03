@@ -2,7 +2,7 @@
 
 ## Initializing Socket Connections
 Load Event Emitters from the MongoDB models and pass in the io listener and socket.
-```
+```javascript
 // Server
 var server = http.createServer(app).listen(app.get('port'), function ()
 {
@@ -24,7 +24,7 @@ io.sockets.on('connection', function (socket)
 
 ## Create Event Emitters on the MongoDB model
 Setup a post event triggered on the save action on the schema.  Anytime this collection has a document saved (explicitly using the save method) it will trigger this event that will in turn emit the document out to all connected sockets.
-```
+```javascript
 // Product Model
 var	mongoose = require('mongoose'),
 	Schema   = mongoose.Schema;
