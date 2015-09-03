@@ -1,6 +1,6 @@
 # Real Time Awesomeness
 
-## Initializing Socket Connections
+## Initializing Socket.io Connections
 Load Event Emitters from the MongoDB models and pass in the io listener and socket.
 ```javascript
 // Server
