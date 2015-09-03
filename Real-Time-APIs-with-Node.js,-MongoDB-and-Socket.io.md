@@ -59,3 +59,20 @@ module.exports.loadEventEmitter = function (io, socket)
 // Expose the model as a module interface
 mongoose.model('Product', schema, 'products');
 ```
+
+## Listen for the Socket Events in the Client
+Since we are emitting the 'updated-product' event with the document that just got updated, we had better create a listener on our client to deal with it.
+```javascript
+$(function ()
+{
+	// Client Side Socket.io
+	var socket = io.connect();
+
+	socket.on('updated-product', function (doc)
+	{
+		// Update your Models
+		// Process your Controllers
+		// Render your Views
+	});
+});
+```
