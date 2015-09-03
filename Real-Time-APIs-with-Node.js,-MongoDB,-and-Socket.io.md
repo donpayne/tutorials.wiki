@@ -1,3 +1,5 @@
+![](https://raw.githubusercontent.com/donpayne/tutorials/master/Real%20Time%20APIs%20with%20Node.js%2C%20MongoDB%2C%20and%20Socket.io/post_05.png)
+
 # Real Time Awesomeness
 So I had a thought, "Can't I implement Two-Way Binding on my server like I am on my client".  
 
