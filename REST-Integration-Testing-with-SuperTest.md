@@ -107,7 +107,7 @@ describe('POST /items', function()
 			.expect(200)
 			.end(function (err, res)
 			{
-				expect(err).to.not.exist;
+				should.not.exist(err);
 				res.body.someProperty.should.not.equal(false);
 				res.body.should.have.property('id');
 				done();
@@ -134,7 +134,7 @@ describe('GET /items', function()
 			.expect(200)
 			.end(function(err, res) 	
 			{
-				expect(err).to.not.exist;
+				should.not.exist(err);
 				res.should.have.status(200);
 				res.body.should.be.array;
 				done();
@@ -177,7 +177,7 @@ describe('upload', function()
 			.attach('image', 'path/to/file.jpg')
 			.end(function(err, res) 
 			{
-				expect(err).to.not.exist;
+				should.not.exist(err);
 				res.should.have.status(200);
 				done();
 			});
@@ -212,7 +212,7 @@ describe('create album', function ()
 			.attach('photo5', '/home/monica/Desktop/pic/5.jpeg')
 			.end(function (err, res) 
 			{
-				expect(err).to.not.exist;
+				should.not.exist(err);
 				res.should.have.status(200);
 				done();
 			});
