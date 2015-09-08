@@ -1,7 +1,7 @@
 ![](https://raw.githubusercontent.com/donpayne/tutorials/master/REST%20Integration%20Testing%20with%20SuperTest/post_04.png)
 Inspired by examples found around the web.
 
-# Automation Testing
+# Automation or Bust
 Node web application routes can be tested using the Supertest library.  Supertest can start up a node app, make http requests to routes, and run assertions on http responses.  It can pass parameters to routes and run assertions on things like the response http status code, content type, and execute regular expressions against the response body.
 
 If your routes depend on accessing a database or api I recommend mocking that data for your route tests.  This way your database or api won’t influence your route test results.
