@@ -1,4 +1,4 @@
-# Pluralsight Tutorials
+# Tutorials
 - [Introduction to Building Website Layouts](https://github.com/donpayne/tutorials/wiki/Introduction-to-Building-Website-Layouts)
 - [Introduction to Jade Templates](https://github.com/donpayne/tutorials/wiki/Introduction-to-Jade-Templates)
 - [REST APIs with Node.js and Express](https://github.com/donpayne/tutorials/wiki/REST-APIs-with-Node.js-and-Express)
