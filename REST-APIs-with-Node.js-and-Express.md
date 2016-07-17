@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/donpayne/tutorials/master/RESTful%20Web%20Services%20with%20Node.js%20and%20Express/post_02.png)
+![](https://github.com/donpayne/tutorials/raw/master/restapi/img/post_02.png)
 Inspired by Jonathan Mills, *[www.pluralsight.com](http://www.pluralsight.com/courses/node-js-express-rest-web-services)*
 
 # What Is REST?
