@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/donpayne/tutorials/master/Real%20Time%20Awesomeness/post_05.png)
+![](https://github.com/donpayne/tutorials/raw/master/socket.io/img/post_05.png)
 
 # Real Time APIs with Node.js, MongoDB, and Socket.io
 So I had a thought, "Can't I implement Two-Way Binding on my server like I can on my client".  
