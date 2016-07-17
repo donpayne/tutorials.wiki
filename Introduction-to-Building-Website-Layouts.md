@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/donpayne/tutorials/master/Introduction%20to%20Building%20Website%20Layouts/post_01.png)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/post_01.png)
 Inspired by Susan Simkins, *[www.pluralsight.com](http://www.pluralsight.com/courses/introduction-building-website-layouts-2184)*
 
 ## Analyzing Layouts
@@ -10,21 +10,21 @@ Many sites have common layout elements.
 * Main Content
 * Footer
 
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Nokia-USA-vs-Samsung-Wirify-wireframe-comparison.png)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/Nokia-USA-vs-Samsung-Wirify-wireframe-comparison.png)
 
 ## Analyzing UI Patterns
 Use and arrange common components to feature what is important in your site.
 
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Layout%20UI%20Patterns.png)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/Layout%20UI%20Patterns.png)
 
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Z-Layout.jpg)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/Z-Layout.jpg)
 
 ## Website Plan and Analyzing Patterns
 Organize the layout using the **Mobile First** methodology.  Start small, then work up in complexity.  Start with a mockup of each page.
 
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/home-wireframe.jpg)
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-location.jpg)
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/wireframe-menu.jpg)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/home-wireframe.jpg)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/wireframe-location.jpg)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/wireframe-menu.jpg)
 
 ## The Fluid Nature of the Web
 By default, the web is responsive in its implementation of html markup.  Don't screw it up by setting static widths to everything. Instead, use % widths to maintain fluidity.
@@ -122,7 +122,7 @@ Good idea to wrap images with an anchor tag to allow for clickable links.  Also,
 ## Adding External Fonts
 Use a style tile to establish what styles you want to maintain on your site.
 
-![](https://github.com/donpayne/tutorials/blob/master/Introduction%20to%20Building%20Website%20Layouts/Referenced%20Files/style-tile.jpg)
+![](https://github.com/donpayne/tutorials/raw/master/html/img/style-tile.jpg)
 
 Using Google Fonts
 ```html
