@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/donpayne/tutorials/master/REST%20Integration%20Testing%20with%20SuperTest/post_04.png)
+![](https://github.com/donpayne/tutorials/raw/master/supertest/img/post_04.png)
 Inspired by examples found around the web.
 
 # Automation or Bust
