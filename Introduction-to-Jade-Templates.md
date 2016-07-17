@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/donpayne/tutorials/master/Introduction%20to%20Jade%20Templates/post_03.png)
+![](https://github.com/donpayne/tutorials/raw/master/jade/img/post_03.png)
 
 # What is a Template Engine?
 First let's explain the MVC pattern.  MVC stands for Model (data), View (presentation), Controller (logic).  The idea is to create a separation of concerns.  A template engine focuses on abstracting the responsibility of presenting the view that the user will interact with.  It is very important to strictly separate the presentation from the logic!  
